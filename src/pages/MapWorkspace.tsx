@@ -24,7 +24,6 @@ import { useAuth } from '../authContext';
 import { useVoice } from '../voiceContext';
 import { usePlatformConfig } from '../platformConfigContext';
 import { TogoMap, type BoundaryLevel, type ChoroplethTheme } from '../components/TogoMap';
-import { TogoGoogleMap } from '../components/TogoGoogleMap';
 import type { Territory, Place, Indicator } from '../types';
 
 const PLACE_CATEGORIES = [
@@ -46,7 +45,6 @@ export function MapWorkspace() {
   const { pendingMapAction, consumeMapAction, setActiveTerritoryCode } = useVoice();
   const { layers } = usePlatformConfig();
 
-  const [mapEngine, setMapEngine] = useState<MapEngine>('google');
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [regionFilter, setRegionFilter] = useState('');
@@ -198,44 +196,7 @@ export function MapWorkspace() {
       >
         {/* Search & Filters */}
         <div className="p-4 border-b border-emerald-900/10 dark:border-emerald-500/15 space-y-3">
-          {/* Unmixed Map Engine Switcher (Google Maps Virtual vs OpenStreetMap) */}
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800/80 dark:text-amber-300/90">
-              Moteur cartographique
-            </span>
-            <div className="inline-flex items-center gap-1 rounded-lg border border-emerald-900/15 bg-emerald-50/70 p-0.5 dark:border-emerald-500/25 dark:bg-[#071a13]">
-              <button
-                type="button"
-                onClick={() => {
-                  setAccessibleTextMode(false);
-                  setMapEngine('google');
-                }}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  mapEngine === 'google' && !accessibleTextMode
-                    ? 'bg-emerald-700 text-white shadow-sm dark:bg-emerald-600'
-                    : 'text-emerald-900/70 hover:text-emerald-950 dark:text-emerald-200/75 dark:hover:text-white'
-                }`}
-              >
-                <Globe2 className="h-3 w-3" />
-                <span>Google Maps</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAccessibleTextMode(false);
-                  setMapEngine('osm');
-                }}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  mapEngine === 'osm' && !accessibleTextMode
-                    ? 'bg-emerald-700 text-white shadow-sm dark:bg-emerald-600'
-                    : 'text-emerald-900/70 hover:text-emerald-950 dark:text-emerald-200/75 dark:hover:text-white'
-                }`}
-              >
-                <MapIcon className="h-3 w-3" />
-                <span>OpenStreetMap</span>
-              </button>
-            </div>
-          </div>
+
 
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-700/60 dark:text-emerald-400/70" />
@@ -528,20 +489,6 @@ export function MapWorkspace() {
               </div>
             </div>
           </div>
-        ) : mapEngine === 'google' ? (
-          <TogoGoogleMap
-            geojson={geoQuery.data ?? null}
-            boundaryLevel={boundaryLevel}
-            choroplethTheme={choroplethTheme}
-            places={visiblePlaces}
-            selectedTerritoryCode={selectedCode}
-            regionFilter={regionFilter}
-            focusCoords={focusCoords}
-            zoomDeltaRequest={zoomDeltaRequest}
-            onSelectTerritory={(code) => handleSelectTerritory(code)}
-            onViewportChange={handleViewportChange}
-            onSwitchToOsm={() => setMapEngine('osm')}
-          />
         ) : (
           <TogoMap
             geojson={geoQuery.data ?? null}
