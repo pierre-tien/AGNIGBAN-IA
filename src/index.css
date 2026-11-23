@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #eaf3ed;
+    background-image:
+      linear-gradient(155deg, #f3f9f5 0%, #e4f0e8 50%, #eef6f0 100%);
+    background-attachment: fixed;
+    color: #0c261c;
+  }
+
+  html.dark body {
+    background-color: #04130d;
+    background-image:
+      radial-gradient(ellipse 85% 55% at 12% 0%, rgba(16, 185, 129, 0.18), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(212, 160, 23, 0.11), transparent 55%),
+      radial-gradient(ellipse 75% 60% at 50% 100%, rgba(6, 78, 59, 0.35), transparent 65%),
+      linear-gradient(160deg, #03120c 0%, #072017 48%, #04150e 100%);
+    background-attachment: fixed;
+    color: #edf6f1;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optimized Terre Vert glassmorphism surfaces */
+.earth-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(242, 250, 245, 0.80));
+  border-color: rgba(16, 85, 58, 0.16);
+  backdrop-filter: blur(14px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 12px 30px -18px rgba(6, 44, 30, 0.22);
+}
+
+.dark .earth-card {
+  background: linear-gradient(145deg, rgba(13, 47, 34, 0.72), rgba(6, 26, 19, 0.86));
+  border-color: rgba(52, 211, 153, 0.22);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(167, 243, 208, 0.12),
+    0 18px 40px -20px rgba(2, 10, 7, 0.82);
+}
+
+.earth-header-glass {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.88), rgba(242, 250, 245, 0.86));
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.dark .earth-header-glass {
+  background: linear-gradient(90deg, rgba(5, 23, 16, 0.86), rgba(10, 39, 28, 0.84), rgba(5, 23, 16, 0.88));
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Compositor-only smooth entrance utility */
+@keyframes earthFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.earth-enter {
+  animation: earthFadeRise 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.earth-enter-delay-1 {
+  animation: earthFadeRise 300ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both;
+}
+
+.earth-enter-delay-2 {
+  animation: earthFadeRise 320ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+@keyframes rechartsFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.recharts-fade-in {
+  animation: rechartsFadeIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.recharts-fade-in-delay {
+  animation: rechartsFadeIn 640ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+/* VoiceAssistant real-time CSS audio-wave animations */
+@keyframes agnigbanWaveSpeak {
+  0%, 100% {
+    transform: scaleY(calc(0.26 + var(--bar-amp, 0.25) * 0.42 + var(--voice-vol, 0) * 0.16));
+    opacity: 0.78;
+  }
+  50% {
+    transform: scaleY(calc(0.55 + var(--bar-amp, 0.4) * 0.48 + var(--voice-vol, 0) * 0.35));
+    opacity: 1;
+  }
+}
+
+@keyframes agnigbanWaveListenIdle {
+  0%, 100% {
+    transform: scaleY(0.22);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(0.42);
+    opacity: 0.85;
+  }
+}
+
+@keyframes agnigbanWaveAssistant {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(0.86);
+    opacity: 1;
+  }
+}
+
+@keyframes agnigbanSpeakRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: calc(0.35 + var(--voice-vol, 0.2) * 0.45);
+  }
+  70% {
+    transform: scale(calc(1.22 + var(--voice-vol, 0.2) * 0.35));
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.voice-wave-strip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2.5rem;
+}
+
+.voice-wave-bar {
+  flex: 1 1 0%;
+  height: 100%;
+  min-width: 3px;
+  border-radius: 9999px;
+  transform-origin: center bottom;
+  transform: scaleY(0.18);
+  transition: transform 90ms ease-out, opacity 120ms ease-out;
+  will-change: transform, opacity;
+}
+
+.voice-wave-bar--user-speaking {
+  background: linear-gradient(180deg, #fbbf24 0%, #10b981 55%, #047857 100%);
+  animation: agnigbanWaveSpeak 520ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+.voice-wave-bar--listening-quiet {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  animation: agnigbanWaveListenIdle 1.6s ease-in-out infinite;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+.voice-wave-bar--assistant-speaking {
+  background: linear-gradient(180deg, #34d399 0%, #0d9488 100%);
+  animation: agnigbanWaveAssistant 760ms ease-in-out infinite;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+.voice-speaking-ring {
+  animation: agnigbanSpeakRipple 950ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Leaflet & MarkerCluster visual harmonization in Terre Vert */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #dceadf;
+  z-index: 1;
+}
+
+.dark .leaflet-container {
+  background: #082017;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 28px -6px rgb(4 20 14 / 0.32);
+  border: 1px solid #cce0d4;
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0.75rem 0.875rem;
+}
+
+.marker-cluster-agnigban {
+  background-color: rgba(16, 185, 129, 0.25);
+  border-radius: 9999px;
+}
+
+.marker-cluster-agnigban div {
+  background-color: #059669;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 9999px;
+  width: 30px;
+  height: 30px;
+  margin-left: 5px;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(245, 158, 11, 0.75);
+}
+
+/* Subtle custom scrollbars for earth-green surfaces */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #04130d;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1a4d3a;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #23664d;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

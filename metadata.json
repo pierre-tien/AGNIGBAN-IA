@@ -1,0 +1,6 @@
+{
+  "name": "AGNIGBAN IA — Plateforme d'intelligence territoriale du Togo",
+  "description": "Plateforme web d'intelligence territoriale consacrée au Togo : cartographie interactive, indicateurs officiels documentés, comparateur territorial, exportation CSV/PDF et assistant analytique sourcé.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
